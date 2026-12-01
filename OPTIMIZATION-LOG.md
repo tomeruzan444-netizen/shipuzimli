@@ -25,6 +25,7 @@
 
 | תאריך | משימה | תוצאה | קומיט |
 |-------|-------|-------|-------|
+| 2026-12-01 | עמוד חדש: `window-replacement` (החלפת חלונות) | נוצר (ילד של `apartment-renovation`, לא בפוטר). זווית: אלומיניום מול PVC, זכוכית כפולה ו-Low-E, תריסים, זמן ייצור והתקנה, בניין משותף, תחזוקה ואחריות. כ-850 מילים בגוף, 14 FAQ. אינפוגרפיקה: **stats** (העמודים הקודמים: steps, checklist, bars). קישורים הדדיים מ-`kids-room-renovation`, `apartment-renovation`, `balcony-renovation`. | ראו git log |
 | 2026-11-26 | עמוד חדש: `wall-dampness-treatment` (טיפול ברטיבות בקירות) | נוצר (ילד של `wall-repairs`, לא בפוטר). זווית: אבחון מקור הרטיבות (צנרת, עיבוי, לחות עולה, חדירה מבחוץ) ועלות לפי מקור. כ-870 מילים בגוף, 14 FAQ. אינפוגרפיקה: **steps** (העמוד הקודם: bars). קישורים הדדיים מ-`wall-repairs`, `basement-renovation`, `plaster-repairs`. | ראו git log |
 | 2026-11-24 | עמוד חדש: `pre-sale-apartment-renovation` (שיפוץ דירה לפני מכירה) | נוצר (ילד של `apartment-renovation`, לא בפוטר). זווית: מה משתלם ומה לדלג, תקציב כאחוז מהמחיר, סדר עדיפויות (רטיבות, צבע, חדר רחצה), לוח זמנים לפני צילומי מודעה. כ-860 מילים בגוף, 13 FAQ. אינפוגרפיקה: **checklist** (העמוד הקודם: bars). מחירים עקביים עם עמודי הצביעה, חידוש האמבטיה, פרקט ומטבח. קישורים הדדיים מ-`apartment-renovation`, `apartment-painting`, `professional-painter`. | ראו git log |
 | 2026-11-30 | **נתיב 2** (עמוד 2-3) - `parquet-installer` ("מתקין פרקטים", pos21) | נוסף סעיף "כמה עולה להתקין פרקט בדירה שלמה" (חישוב ל-100 מ״ר ולחדר 12 מ״ר מתוך טווחי הטבלה, פנלים ויישור כתוספות) ו-2 FAQ עם מספרים (דירה 100 מ״ר, חדר אחד). קישור חדש ל-`renovation-calculator`. URL נשמר. | ראו git log |
@@ -116,13 +117,13 @@
 
 ---
 
-## 4. אינדקס מלא של כל העמודים (112 שירות + 3 מידע)
+## 4. אינדקס מלא של כל העמודים (113 שירות + 3 מידע)
 
 > הסדר הקבוצתי נשמר ב-`src/config/site.ts` (`serviceGroups`). זהו המקור לבדיקת כפילות מהירה — חפש את הביטוי המרכזי לפני יצירה.
 
 **קבלן שיפוצים לפי עיר:** `renovation-contractors` (אב), `-center`, `-north`, `-south`, `-tel-aviv`, `-petah-tikva`, `-jerusalem`, `-beit-shemesh`, `-haifa`, `-kiryat-motzkin`, `-rishon-lezion`, `-ashdod`, `-netanya`, `-beer-sheva`, `-ramat-gan`, `-bnei-brak`, `-holon`, `-bat-yam`, `-herzliya`, `-hod-hasharon`, `-kfar-saba`, `-raanana`, `-rehovot`, `-hadera`, `-ashkelon`, `-beer-yaakov`.
 
-**שיפוצי דירות ובתים:** `apartment-renovation`, `home-renovation`, `private-house-renovation`, `general-renovations`, `bedroom-renovation`, `apartment-splitting`, `security-door-installation`, `door-repair`, `door-repair-tel-aviv`.
+**שיפוצי דירות ובתים:** `apartment-renovation`, `window-replacement`, `home-renovation`, `private-house-renovation`, `general-renovations`, `bedroom-renovation`, `apartment-splitting`, `security-door-installation`, `door-repair`, `door-repair-tel-aviv`.
 
 **שיפוץ מסחרי:** `business-renovation`, `store-renovation`, `restaurant-renovation`.
 
