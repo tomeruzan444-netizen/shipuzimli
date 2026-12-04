@@ -1,4 +1,4 @@
-// Scans page content for AI tells (content guide, sections 4 and 4א).
+// Scans page content for AI tells (content guide, sections 4, 4א and 4ב).
 // Usage:
 //   node scripts/ai-tells.mjs                 -> files changed or new in git (default)
 //   node scripts/ai-tells.mjs path/a.md ...   -> only these files
@@ -28,6 +28,8 @@ const PATTERNS = [
   [/(?<![א-ת])(זה|זו|זאת)\s+לא\s+[^.?!:\n]{1,40},\s*(זה|זו|זאת)\s/g, "היפוך 'זה לא X, זה Y'"],
   [/לא\s+עניין\s+של\s+[^.?!\n]{1,40}(אלא|,\s*זה)/g, "היפוך 'לא עניין של X אלא Y'"],
   [/לא\s+רק\s[^.?!\n]{0,80}אלא/g, "'לא רק... אלא'"],
+  [/(?<![א-ת])לא\s+(?!רק\s)[^.?!\n]{1,70}?,?\s+אלא\s+(?!אם\s)/g, "היפוך 'לא X אלא Y' (4א)"],
+  [/(?<![א-ת])אותכם(?![א-ת])/g, "שגיאת כתיב: 'אותכם' (צ״ל 'אתכם')"],
   [/(?<![א-ת])הנה\s+(\d+|כמה|מספר|שלוש|שלושה|ארבע|חמש|הדברים)\s/g, "הכרזה 'הנה X...'"],
   [/\s[-–—]\s/g, "מקף עם רווחים כהפסקה"],
   [/[—–]/g, "מקף ארוך או בינוני"],
@@ -79,7 +81,9 @@ function lines(src) {
     if (inFm) {
       if (l.trim() === "---") { inFm = false; continue; }
       const m = l.match(/^(title|description|metaTitle|metaDescription|seoTitle|h1|excerpt|answer|lead)\s*:\s*(.*)$/);
-      if (m) out.push({ n: i + 1, t: m[2].replace(/^['"]|['"]$/g, ""), fm: true });
+      // FAQ questions/answers and infographic/price texts are visible page text too.
+      const m2 = m || l.match(/^\s*(?:-\s+)?(q|a|label|note)\s*:\s*(.*)$/);
+      if (m2) out.push({ n: i + 1, t: m2[2].replace(/^['"]|['"]$/g, ""), fm: true });
       continue;
     }
     if (/^\s*```/.test(l)) { inCode = !inCode; continue; }
@@ -94,7 +98,7 @@ function check(file, only = null) {
   const errors = [], warns = [];
   const L = lines(fs.readFileSync(file, "utf8"));
   const hit = (arr, n, rule, s) => { if (!only || only.has(n)) arr.push({ n, rule, s: s.trim().slice(0, 90) }); };
-  let para = [], afterHeading = true, firstBody = true;
+  let para = [], afterHeading = true, firstBody = true, colonHeadings = 0;
   const flushPara = () => {
     if (!para.length) return;
     const text = para.map((p) => p.t).join(" ");
@@ -113,6 +117,8 @@ function check(file, only = null) {
     if (/^\s*#{1,6}\s/.test(t)) {
       flushPara();
       if (NUM_HEADING.test(t.trim())) hit(errors, n, "כותרת שמתחילה במספר", t);
+      if (/^\s*#{2,6}\s/.test(t) && /\S:\s/.test(t) && ++colonHeadings > 1)
+        hit(errors, n, "יותר מכותרת אחת בנוסח 'X: Y' בעמוד (4ב)", t);
       afterHeading = true;
       continue;
     }
@@ -148,4 +154,4 @@ for (const { f, only } of files) {
   for (const w of warns) console.log(`  אזהרה  שורה ${w.n}: ${w.rule}\n         ${w.s}`);
 }
 console.log(`\nai-tells: ${files.length} קבצים נבדקו, ${dirty} עם ממצאים. ${nErr} שגיאות, ${nWarn} אזהרות.`);
-if (!all && nErr) { console.log("יש לתקן את כל השגיאות לפני פרסום (מדריך התוכן, סעיפים 4 ו-4א)."); process.exit(1); }
+if (!all && nErr) { console.log("יש לתקן את כל השגיאות לפני פרסום (מדריך התוכן, סעיפים 4, 4א ו-4ב)."); process.exit(1); }
