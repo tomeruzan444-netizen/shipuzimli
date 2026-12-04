@@ -25,6 +25,7 @@
 
 | תאריך | משימה | תוצאה | קומיט |
 |-------|-------|-------|-------|
+| 2026-12-04 | עמוד חדש: `building-renovation` (שיפוץ בניינים) | נוצר (עמוד עליון בלי parent, לא בפוטר). בדיקת כפילות: נבדל מ-`painting-contractor` (קבלן צבע, מכרז צביעה) ומ-`building-contractor` (רישוי קבלן בנייה). זווית: ועד בית שמתכנן פרויקט כולל, כלומר חזית, גג, חדר מדרגות וצנרת משותפת, דוגמה מחושבת לבניין 8 דירות (94,000-203,000 ₪), חלוקת עלות לפי שטח דירה (חוק המקרקעין), סדר עבודות, הכנות דיירים (דודי שמש, מזגנים), שיפוץ לפני תמ״א 38. כל המחירים מועתקים ממחירוני האתר. כ-940 מילים בגוף, 14 FAQ, אינפוגרפיקה: **bars** (תקציב לפי סעיף; הקודמים: timeline, stats, checklist). 4 קישורים יוצאים; קישורים הדדיים מ-`painting-contractor`, `plumbing-contractor`, `roof-waterproofing`. ai-tells נקי, build עבר (139 עמודים). נמצאה סתירה קיימת: קולטן ביוב לקומה 4,000-9,000 ₪ ב-`plumbing-price-list` מול 5,000-10,000 ₪ ב-`plumbing-contractor` (לא תוקן, ממתין להחלטה). | ראו git log |
 | 2026-12-03 | עמוד חדש: `rental-apartment-renovation` (שיפוץ דירה להשכרה) | נוצר (ילד של `apartment-renovation`, לא בפוטר). זווית: בעל דירה, חומרים עמידים (צבע רחיץ, SPC), רענון בין שוכרים, חישוב החזר מול שכר דירה, בלאי סביר. נבדל מ-`pre-sale-apartment-renovation` (מכירה). כ-890 מילים בגוף, 13 FAQ. אינפוגרפיקה: **timeline** (העמוד הקודם: stats). קישורים הדדיים מ-`apartment-painting`, `parquet-installer`, `pre-sale-apartment-renovation`. | ראו git log |
 | 2026-12-01 | עמוד חדש: `window-replacement` (החלפת חלונות) | נוצר (ילד של `apartment-renovation`, לא בפוטר). זווית: אלומיניום מול PVC, זכוכית כפולה ו-Low-E, תריסים, זמן ייצור והתקנה, בניין משותף, תחזוקה ואחריות. כ-850 מילים בגוף, 14 FAQ. אינפוגרפיקה: **stats** (העמודים הקודמים: steps, checklist, bars). קישורים הדדיים מ-`kids-room-renovation`, `apartment-renovation`, `balcony-renovation`. | ראו git log |
 | 2026-11-26 | עמוד חדש: `wall-dampness-treatment` (טיפול ברטיבות בקירות) | נוצר (ילד של `wall-repairs`, לא בפוטר). זווית: אבחון מקור הרטיבות (צנרת, עיבוי, לחות עולה, חדירה מבחוץ) ועלות לפי מקור. כ-870 מילים בגוף, 14 FAQ. אינפוגרפיקה: **steps** (העמוד הקודם: bars). קישורים הדדיים מ-`wall-repairs`, `basement-renovation`, `plaster-repairs`. | ראו git log |
@@ -141,7 +142,7 @@
 
 **ריצוף וחיפוי:** `tiling-works`, `wall-cladding`, `interior-wall-cladding`, `bathroom-tiling`.
 
-**איטום ובנייה:** `roof-waterproofing`, `mamad-construction`, `building-contractor`.
+**איטום ובנייה:** `roof-waterproofing`, `mamad-construction`, `building-contractor`, `building-renovation`.
 
 **חוץ וגינה:** `outdoor-renovation`, `garden-renovation`, `pergola-installation`, `pool-construction`.
 
