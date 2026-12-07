@@ -4,14 +4,69 @@ import { useState } from "react";
 import { site } from "@/config/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
+type Lead = { name: string; phone: string; city: string; message: string; page: string; url: string };
 
 /**
- * טופס לידים קצר שמוצג מתחת ל-H1 בעמודי התוכן.
- * הפניות נשלחות דרך FormSubmit (שירות בלי שרת) לכתובת site.leadEmail.
- * בפעם הראשונה FormSubmit שולח מייל אקטיבציה לכתובת היעד, וצריך ללחוץ עליו פעם אחת.
+ * טופס לידים קצר שמוצג מתחת ל-H1 בעמודי השירות.
+ * שליחה ל-site.leadEmail: קודם Web3Forms (אם הוגדר site.web3formsKey), ואם לא, FormSubmit.
+ * ב-FormSubmit, בפעם הראשונה נשלח לכתובת היעד מייל אקטיבציה, וצריך ללחוץ עליו פעם אחת.
+ * אם שני השירותים נכשלים, הגולש מקבל קישור לשליחה במייל (mailto) עם הפרטים, וגם את מספר הטלפון.
  */
+async function sendWeb3Forms(lead: Lead) {
+  if (!site.web3formsKey) throw new Error("no key");
+  const res = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      access_key: site.web3formsKey,
+      subject: `ליד חדש מהאתר: ${lead.page}`,
+      from_name: "שיפוצים לי - טופס לידים",
+      שם: lead.name,
+      טלפון: lead.phone,
+      עיר: lead.city,
+      "איך אפשר לעזור": lead.message,
+      "עמוד מקור": `${lead.page} - ${lead.url}`,
+    }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.success) throw new Error("web3forms failed");
+}
+
+async function sendFormSubmit(lead: Lead) {
+  const res = await fetch(`https://formsubmit.co/ajax/${site.leadEmail}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      שם: lead.name,
+      טלפון: lead.phone,
+      עיר: lead.city,
+      "איך אפשר לעזור": lead.message,
+      "עמוד מקור": `${lead.page} - ${lead.url}`,
+      _subject: `ליד חדש מהאתר: ${lead.page}`,
+      _template: "table",
+      _captcha: "false",
+    }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.success === false || json.success === "false") throw new Error("formsubmit failed");
+}
+
+function mailtoHref(lead: Lead) {
+  const body = [
+    `שם: ${lead.name}`,
+    `טלפון: ${lead.phone}`,
+    `עיר: ${lead.city}`,
+    `איך אפשר לעזור: ${lead.message}`,
+    `עמוד: ${lead.url}`,
+  ].join("\n");
+  return `mailto:${site.leadEmail}?subject=${encodeURIComponent(
+    `פנייה מהאתר: ${lead.page}`
+  )}&body=${encodeURIComponent(body)}`;
+}
+
 export default function LeadForm({ pageTitle }: { pageTitle: string }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [lastLead, setLastLead] = useState<Lead | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,24 +74,22 @@ export default function LeadForm({ pageTitle }: { pageTitle: string }) {
     const data = new FormData(form);
     if (data.get("_honey")) return; // בוט מילא את שדה המלכודת
 
+    const lead: Lead = {
+      name: String(data.get("name") ?? ""),
+      phone: String(data.get("phone") ?? ""),
+      city: String(data.get("city") ?? ""),
+      message: String(data.get("message") ?? ""),
+      page: pageTitle,
+      url: window.location.href,
+    };
+    setLastLead(lead);
     setStatus("sending");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${site.leadEmail}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          שם: data.get("name"),
-          טלפון: data.get("phone"),
-          עיר: data.get("city"),
-          "איך אפשר לעזור": data.get("message"),
-          "עמוד מקור": `${pageTitle} - ${window.location.href}`,
-          _subject: `ליד חדש מהאתר: ${pageTitle}`,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === false || json.success === "false") throw new Error();
+      try {
+        await sendWeb3Forms(lead);
+      } catch {
+        await sendFormSubmit(lead);
+      }
       setStatus("sent");
       form.reset();
     } catch {
@@ -114,7 +167,13 @@ export default function LeadForm({ pageTitle }: { pageTitle: string }) {
       </button>
       {status === "error" && (
         <p role="alert" className="mt-3 text-sm font-medium text-red-700">
-          השליחה לא הצליחה. נסו שוב או התקשרו אלינו:{" "}
+          השליחה לא הצליחה.{" "}
+          {lastLead && (
+            <a href={mailtoHref(lastLead)} className="font-bold underline">
+              שלחו את הפרטים במייל
+            </a>
+          )}{" "}
+          או התקשרו אלינו:{" "}
           <a href={`tel:${site.phoneIntl}`} className="font-bold underline" dir="ltr">
             {site.phone}
           </a>
