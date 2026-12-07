@@ -23,8 +23,6 @@ export const site = {
   email: "shiputzli@gmail.com",
   // לכאן מגיעים הלידים מהטופס שמתחת ל-H1 (LeadForm, דרך FormSubmit)
   leadEmail: "ben3n4456@gmail.com",
-  // מפתח Web3Forms (ציבורי, בטוח בקוד) שמשויך ל-leadEmail. ריק = שליחה דרך FormSubmit בלבד
-  web3formsKey: "" as string,
   founder: "שלומי השיפוצניק",
   founderYears: 20,
   facebook: "https://www.facebook.com/shiputzimli/",

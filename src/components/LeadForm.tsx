@@ -8,30 +8,10 @@ type Lead = { name: string; phone: string; city: string; message: string; page: 
 
 /**
  * טופס לידים קצר שמוצג מתחת ל-H1 בעמודי השירות.
- * שליחה ל-site.leadEmail: קודם Web3Forms (אם הוגדר site.web3formsKey), ואם לא, FormSubmit.
+ * שליחה ל-site.leadEmail דרך FormSubmit.
  * ב-FormSubmit, בפעם הראשונה נשלח לכתובת היעד מייל אקטיבציה, וצריך ללחוץ עליו פעם אחת.
- * אם שני השירותים נכשלים, הגולש מקבל קישור לשליחה במייל (mailto) עם הפרטים, וגם את מספר הטלפון.
+ * אם השליחה נכשלת, הגולש מקבל קישור לשליחה במייל (mailto) עם הפרטים, וגם את מספר הטלפון.
  */
-async function sendWeb3Forms(lead: Lead) {
-  if (!site.web3formsKey) throw new Error("no key");
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: site.web3formsKey,
-      subject: `ליד חדש מהאתר: ${lead.page}`,
-      from_name: "שיפוצים לי - טופס לידים",
-      שם: lead.name,
-      טלפון: lead.phone,
-      עיר: lead.city,
-      "איך אפשר לעזור": lead.message,
-      "עמוד מקור": `${lead.page} - ${lead.url}`,
-    }),
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || !json.success) throw new Error("web3forms failed");
-}
-
 async function sendFormSubmit(lead: Lead) {
   const res = await fetch(`https://formsubmit.co/ajax/${site.leadEmail}`, {
     method: "POST",
@@ -85,11 +65,7 @@ export default function LeadForm({ pageTitle }: { pageTitle: string }) {
     setLastLead(lead);
     setStatus("sending");
     try {
-      try {
-        await sendWeb3Forms(lead);
-      } catch {
-        await sendFormSubmit(lead);
-      }
+      await sendFormSubmit(lead);
       setStatus("sent");
       form.reset();
     } catch {
