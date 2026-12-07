@@ -21,6 +21,8 @@ export const site = {
   phone: "052-4022711",
   phoneIntl: "+972524022711",
   email: "shiputzli@gmail.com",
+  // לכאן מגיעים הלידים מהטופס שמתחת ל-H1 (LeadForm, דרך FormSubmit)
+  leadEmail: "ben3n4456@gmail.com",
   founder: "שלומי השיפוצניק",
   founderYears: 20,
   facebook: "https://www.facebook.com/shiputzimli/",

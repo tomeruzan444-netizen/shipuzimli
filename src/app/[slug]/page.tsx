@@ -13,6 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import ContactPage, { contactMeta } from "@/components/ContactPage";
 import { AuthorBox, ReviewedByLine } from "@/components/AuthorBox";
 import TableOfContents from "@/components/TableOfContents";
+import LeadForm from "@/components/LeadForm";
 import { getAllPages, getPageBySlug, formatUpdated, extractHeadings } from "@/lib/content";
 import { site } from "@/config/site";
 
@@ -89,6 +90,7 @@ export default async function ContentPage({
             </p>
             <ReviewedByLine />
           </header>
+          {isService && <LeadForm pageTitle={fm.title} />}
           <TableOfContents headings={headings} />
           <div className="prose-he">
             <MDXRemote
