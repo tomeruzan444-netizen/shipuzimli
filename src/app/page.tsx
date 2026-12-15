@@ -84,7 +84,7 @@ export default function HomePage() {
               הפלטפורמה שמחברת אתכם לקבלנים הנכונים
             </p>
             <h1 className="text-3xl font-black leading-tight md:text-5xl">
-              שיפוצים לי{" "}
+              שיפוצים לי -{" "}
               <span className="text-brand-500">כל עבודות השיפוצים במקום אחד</span>
               <br />
               - קבלן שיפוצים מוסמך באזורך
