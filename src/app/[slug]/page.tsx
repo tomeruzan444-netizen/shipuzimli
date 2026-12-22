@@ -90,7 +90,11 @@ export default async function ContentPage({
             </p>
             <ReviewedByLine />
           </header>
-          {isService && <LeadForm pageTitle={fm.title} />}
+          {isService && (
+            <div id="lead-form" className="scroll-mt-20">
+              <LeadForm pageTitle={fm.title} />
+            </div>
+          )}
           <TableOfContents headings={headings} />
           <div className="prose-he">
             <MDXRemote

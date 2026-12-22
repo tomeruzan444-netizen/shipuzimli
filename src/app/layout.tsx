@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Heebo } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileActionBar from "@/components/MobileActionBar";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -11,6 +12,9 @@ const heebo = Heebo({
   variable: "--font-heebo",
   display: "swap",
 });
+
+// viewport-fit=cover מפעיל את env(safe-area-inset-*) בסרגל התחתון במובייל
+export const viewport = { viewportFit: "cover" as const };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="he" dir="rtl" className={heebo.variable}>
-      <body className="flex min-h-screen flex-col font-sans">
+      <body className="flex min-h-screen flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom))] font-sans md:pb-0">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:right-2 focus:top-2 focus:z-50 focus:rounded focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
@@ -44,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <MobileActionBar />
         <JsonLd
           data={{
             "@context": "https://schema.org",

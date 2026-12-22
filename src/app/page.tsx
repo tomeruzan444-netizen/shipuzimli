@@ -210,7 +210,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="border-t border-slate-100 bg-white">
+      <section id="projects" className="scroll-mt-20 border-t border-slate-100 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <div className="mb-10 max-w-2xl">
             <p className="mb-2 text-sm font-bold text-brand-600">לפני ואחרי</p>

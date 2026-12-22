@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site, serviceGroups, corePages, legalPages } from "@/config/site";
-import { getPageKeyword } from "@/lib/content";
+import { getPageKeyword, getAllPages } from "@/lib/content";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
@@ -11,6 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default function SiteMapPage() {
+  // עמודים שלא נמצאים באף קבוצה ב-serviceGroups (למשל עמודים חדשים שלא נכנסים לפוטר)
+  const grouped = new Set(serviceGroups.flatMap((g) => g.slugs));
+  const more = getAllPages()
+    .filter((p) => p.kind === "services" && !grouped.has(p.slug))
+    .sort((a, b) => a.frontmatter.keyword.localeCompare(b.frontmatter.keyword, "he"));
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <Breadcrumbs crumbs={[{ title: "מפת אתר" }]} />
@@ -33,6 +38,11 @@ export default function SiteMapPage() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/service-areas" className="text-ink-700 hover:text-brand-600">
+                אזורי שירות
+              </a>
+            </li>
             <li>
               <a href="/site-map" className="text-ink-700 hover:text-brand-600">
                 מפת אתר
@@ -57,6 +67,23 @@ export default function SiteMapPage() {
             </ul>
           </section>
         ))}
+
+        {more.length > 0 && (
+          <section>
+            <h2 className="mb-3 border-b-2 border-brand-600 pb-2 text-lg font-bold text-navy-900">
+              עוד מדריכים
+            </h2>
+            <ul className="space-y-1.5 text-sm">
+              {more.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/${p.slug}`} className="text-ink-700 hover:text-brand-600">
+                    {p.frontmatter.keyword}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );

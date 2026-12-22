@@ -18,7 +18,9 @@ export default function ContactPage() {
         בהקדם עם כל המידע והצעת מחיר הוגנת, ללא כל התחייבות מצדכם.
       </p>
       <div className="mt-8 grid gap-8 md:grid-cols-2">
-        <ContactForm />
+        <div id="lead-form" className="scroll-mt-20">
+          <ContactForm />
+        </div>
         <div className="space-y-4">
           {[
             {

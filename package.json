@@ -5,6 +5,7 @@
   "scripts": {
     "ai-tells": "node scripts/ai-tells.mjs",
     "site-audit": "node scripts/site-audit.mjs",
+    "lastmod": "node scripts/build-lastmod.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
