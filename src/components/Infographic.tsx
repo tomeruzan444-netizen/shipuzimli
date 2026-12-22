@@ -18,7 +18,7 @@ export default function Infographic({ data }: { data: Data }) {
   if (!data?.items?.length) return null;
   const type = data.type ?? "steps";
   return (
-    <figure className="my-6 rounded-xl border border-brand-100 bg-brand-50/40 p-5">
+    <figure className="my-6 rounded-xl border border-slate-200 bg-navy-50/60 p-5">
       {data.title && (
         <figcaption className="mb-4 text-base font-bold text-ink-900">{data.title}</figcaption>
       )}
@@ -38,7 +38,7 @@ function Steps({ items }: { items: Items }) {
     <ol className="space-y-3">
       {items.map((it, i) => (
         <li key={i} className="flex gap-3">
-          <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+          <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white">
             {i + 1}
           </span>
           <div className="min-w-0">
@@ -64,9 +64,9 @@ function Bars({ items }: { items: Items }) {
             <span className="text-sm font-medium text-ink-900">{it.label}</span>
             {it.value && <span className="whitespace-nowrap text-sm font-bold text-navy-700">{it.value}</span>}
           </div>
-          <div className="h-3 w-full overflow-hidden rounded-full bg-brand-100">
+          <div className="h-3 w-full overflow-hidden rounded-full bg-navy-100">
             <div
-              className="h-full rounded-full bg-brand-600"
+              className="h-full rounded-full bg-navy-900"
               style={{ width: `${Math.round(((it.pct ?? 0) / max) * 100)}%` }}
             />
           </div>
@@ -102,10 +102,10 @@ function Stats({ items }: { items: Items }) {
       {items.map((it, i) => (
         <div
           key={i}
-          className="rounded-lg border border-brand-100 bg-white p-4 text-center"
+          className="rounded-lg border border-slate-200 bg-white p-4 text-center"
         >
           {it.value && (
-            <p className="text-2xl font-extrabold leading-tight text-brand-600">{it.value}</p>
+            <p className="text-2xl font-extrabold leading-tight text-navy-700">{it.value}</p>
           )}
           <p className="mt-1 text-sm font-bold text-ink-900">{it.label}</p>
           {it.note && <p className="mt-1 text-xs leading-relaxed text-ink-500">{it.note}</p>}
@@ -118,10 +118,10 @@ function Stats({ items }: { items: Items }) {
 /** לוח זמנים לפרויקט: ציר אנכי, לכל שלב תווית, תגית משך (value) והסבר. */
 function Timeline({ items }: { items: Items }) {
   return (
-    <ol className="relative space-y-5 border-r-2 border-brand-100 pr-5">
+    <ol className="relative space-y-5 border-r-2 border-slate-200 pr-5">
       {items.map((it, i) => (
         <li key={i} className="relative">
-          <span className="absolute right-[-26px] top-1 h-3 w-3 rounded-full border-2 border-white bg-brand-600" />
+          <span className="absolute right-[-26px] top-1 h-3 w-3 rounded-full border-2 border-white bg-navy-900" />
           <div className="flex flex-wrap items-baseline gap-x-2">
             <p className="font-bold text-ink-900">{it.label}</p>
             {it.value && (
@@ -143,7 +143,7 @@ function Checklist({ items }: { items: Items }) {
     <ul className="space-y-2.5">
       {items.map((it, i) => (
         <li key={i} className="flex gap-3">
-          <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
+          <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">
             {"✓"}
           </span>
           <div className="min-w-0">

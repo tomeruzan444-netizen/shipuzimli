@@ -25,7 +25,7 @@ export function AuthorBox() {
           {site.founder.charAt(0)}
         </div>
         <div>
-          <p className="text-sm font-bold text-brand-600">הסמכות המקצועית מאחורי המדריך</p>
+          <p className="text-sm font-bold text-navy-700">הסמכות המקצועית מאחורי המדריך</p>
           <h2 className="mt-0.5 text-lg font-bold text-navy-900">{site.founder}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
             קבלן שיפוצים פעיל יותר מ-{site.founderYears} שנה: איטום, ריצוף, צבע וסיוד,

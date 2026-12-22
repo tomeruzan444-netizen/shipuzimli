@@ -12,7 +12,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         {items.map((item, i) => (
           <details
             key={i}
-            className="group rounded-xl border border-slate-200 bg-white open:border-brand-500"
+            className="group rounded-xl border border-slate-200 bg-white open:border-navy-700"
           >
             <summary className="cursor-pointer p-4 font-bold text-ink-900 marker:content-none hover:text-brand-600">
               {item.q}

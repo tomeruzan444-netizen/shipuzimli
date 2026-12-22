@@ -28,7 +28,7 @@ export default function RenovationCalculator() {
   const high = round1k(area * d.max);
 
   return (
-    <section className="my-6 rounded-xl border border-brand-100 bg-brand-50/40 p-5">
+    <section className="my-6 rounded-xl border border-slate-200 bg-navy-50/60 p-5">
       <h3 className="mb-4 text-base font-bold text-ink-900">מחשבון שיפוצים - אומדן מהיר</h3>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
         <label className="flex-1">

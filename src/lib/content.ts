@@ -27,7 +27,40 @@ export interface PageFrontmatter {
     items: { label: string; value?: string; note?: string; pct?: number }[];
   };
   faq?: { q: string; a: string }[];
+  // תשובה ישירה של 40-60 מילים עם מחיר או עובדה מרכזית, מוצגת מתחת ל-H1.
+  // אם חסרה, מוצגת הפסקה הראשונה של גוף העמוד (והיא לא חוזרת בגוף).
+  answer?: string;
+  // ספריית בלוקים (ראו src/components/Block.tsx). המיקום נקבע ב-MDX: <Block id="..." />
+  blocks?: Record<string, BlockData>;
 }
+
+type InfographicData = NonNullable<PageFrontmatter["infographic"]>;
+
+export type BlockData =
+  | { type: "compare"; title?: string; columns: string[]; rows: string[][]; note?: string }
+  | {
+      type: "diagnosis";
+      title?: string;
+      items: { symptom: string; cause?: string; fix: string; price?: string }[];
+    }
+  | {
+      type: "included";
+      title?: string;
+      includedLabel?: string;
+      excludedLabel?: string;
+      included: string[];
+      excluded: string[];
+    }
+  | { type: "dodont"; title?: string; do: string[]; dont: string[] }
+  | {
+      type: "calc";
+      title?: string;
+      lines: { label: string; value: string }[];
+      total?: { label: string; value: string };
+      note?: string;
+    }
+  | { type: "list"; title?: string; items: { label: string; text?: string }[] }
+  | ({ type: "infographic" } & Omit<InfographicData, "type"> & { view?: InfographicData["type"] });
 
 export interface ContentPage {
   slug: string;

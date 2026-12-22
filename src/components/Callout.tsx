@@ -1,7 +1,7 @@
 const styles = {
   tip: { box: "border-navy-700 bg-navy-50", label: "טיפ של שלומי" },
   info: { box: "border-slate-300 bg-slate-50", label: "כדאי לדעת" },
-  warning: { box: "border-brand-600 bg-brand-50", label: "שימו לב" },
+  warning: { box: "border-navy-900 bg-navy-50", label: "שימו לב" },
 } as const;
 
 export default function Callout({

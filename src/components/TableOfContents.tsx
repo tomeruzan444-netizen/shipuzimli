@@ -12,7 +12,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
     <details className="group mb-8 overflow-hidden rounded-xl border border-slate-200 open:border-navy-100 open:bg-navy-50">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 marker:content-none">
         <span className="flex items-center gap-2.5 font-bold text-navy-900">
-          <span aria-hidden className="h-4 w-1 rounded-full bg-brand-600" />
+          <span aria-hidden className="h-4 w-1 rounded-full bg-navy-900" />
           תוכן העמוד
         </span>
         <span

@@ -4,13 +4,13 @@ type Prices = NonNullable<PageFrontmatter["prices"]>;
 
 export default function PriceTable({ prices }: { prices: Prices }) {
   return (
-    <section className="my-6 overflow-x-auto rounded-xl border border-brand-100">
+    <section className="my-6 overflow-x-auto rounded-xl border border-slate-200">
       <table className="w-full border-collapse text-sm">
-        <caption className="bg-brand-600 p-3 text-right text-base font-bold text-white">
+        <caption className="bg-navy-900 p-3 text-right text-base font-bold text-white">
           {prices.title}
         </caption>
         <thead>
-          <tr className="bg-brand-50 text-right">
+          <tr className="bg-navy-50 text-right">
             <th scope="col" className="p-3 font-bold text-ink-900">סוג העבודה</th>
             <th scope="col" className="p-3 font-bold text-ink-900">טווח מחירים</th>
             <th scope="col" className="p-3 font-bold text-ink-900">הערות</th>

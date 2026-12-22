@@ -31,7 +31,7 @@ export default function Sidebar({ services, areas = [], currentSlug }: SidebarPr
         className="rounded-xl border border-navy-100 bg-navy-50 p-5"
         aria-label="מחירוני שיפוצים"
       >
-        <h2 className="mb-3 border-b-2 border-brand-600 pb-2 text-lg font-bold text-navy-900">
+        <h2 className="mb-3 border-b-2 border-navy-900 pb-2 text-lg font-bold text-navy-900">
           מחירוני 2026
         </h2>
         <ul className="space-y-2 text-sm">

@@ -63,7 +63,7 @@ body {
   @apply w-full text-sm border-collapse mb-6;
 }
 .prose-he th {
-  @apply bg-brand-50 text-ink-900 font-bold p-3 text-right border border-brand-100;
+  @apply bg-navy-50 text-navy-900 font-bold p-3 text-right border border-slate-200;
 }
 .prose-he td {
   @apply p-3 border border-slate-200;

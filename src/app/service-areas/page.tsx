@@ -63,7 +63,7 @@ export default function ServiceAreasPage() {
 
       {regions.map((r) => (
         <section key={r.title} className="mt-10">
-          <h2 className="border-b-2 border-brand-600 pb-2 text-xl font-bold text-navy-900">{r.title}</h2>
+          <h2 className="border-b-2 border-navy-900 pb-2 text-xl font-bold text-navy-900">{r.title}</h2>
           {r.regional.length > 0 && (
             <p className="mt-3 text-sm text-ink-700">
               מדריך אזורי:{" "}
@@ -99,7 +99,7 @@ export default function ServiceAreasPage() {
                     {row.links.map((l, i) =>
                       l ? (
                         <td key={i} className="p-2 sm:p-2.5">
-                          <a href={l.href} className="text-brand-700 hover:underline">
+                          <a href={l.href} className="text-navy-700 hover:underline">
                             {l.label} ב{row.name}
                           </a>
                         </td>

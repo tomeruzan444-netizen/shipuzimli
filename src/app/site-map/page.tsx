@@ -27,7 +27,7 @@ export default function SiteMapPage() {
 
       <div className="mt-8 columns-1 gap-8 sm:columns-2 lg:columns-3 [&>section]:mb-8 [&>section]:break-inside-avoid">
         <section>
-          <h2 className="mb-3 border-b-2 border-brand-600 pb-2 text-lg font-bold text-navy-900">
+          <h2 className="mb-3 border-b-2 border-navy-900 pb-2 text-lg font-bold text-navy-900">
             כללי
           </h2>
           <ul className="space-y-1.5 text-sm">
@@ -53,7 +53,7 @@ export default function SiteMapPage() {
 
         {serviceGroups.map((group) => (
           <section key={group.title}>
-            <h2 className="mb-3 border-b-2 border-brand-600 pb-2 text-lg font-bold text-navy-900">
+            <h2 className="mb-3 border-b-2 border-navy-900 pb-2 text-lg font-bold text-navy-900">
               {group.title}
             </h2>
             <ul className="space-y-1.5 text-sm">
@@ -70,7 +70,7 @@ export default function SiteMapPage() {
 
         {more.length > 0 && (
           <section>
-            <h2 className="mb-3 border-b-2 border-brand-600 pb-2 text-lg font-bold text-navy-900">
+            <h2 className="mb-3 border-b-2 border-navy-900 pb-2 text-lg font-bold text-navy-900">
               עוד מדריכים
             </h2>
             <ul className="space-y-1.5 text-sm">

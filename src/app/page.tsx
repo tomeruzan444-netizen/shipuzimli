@@ -132,7 +132,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="mb-10 max-w-2xl">
-          <p className="mb-2 text-sm font-bold text-brand-600">השירותים שלנו</p>
+          <p className="mb-2 text-sm font-bold text-navy-700">השירותים שלנו</p>
           <h2 className="text-3xl font-black text-navy-900 md:text-4xl">
             כל שירותי השיפוצים במקום אחד
           </h2>
@@ -175,7 +175,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 py-16">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
-                <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-brand-600">
+                <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-navy-700">
                   <Icon name="pin" className="h-4 w-4" />
                   פריסה ארצית
                 </p>
@@ -213,7 +213,7 @@ export default function HomePage() {
       <section id="projects" className="scroll-mt-20 border-t border-slate-100 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <div className="mb-10 max-w-2xl">
-            <p className="mb-2 text-sm font-bold text-brand-600">לפני ואחרי</p>
+            <p className="mb-2 text-sm font-bold text-navy-700">לפני ואחרי</p>
             <h2 className="text-3xl font-black text-navy-900 md:text-4xl">
               פרויקטים אמיתיים שביצענו
             </h2>
@@ -252,7 +252,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
-            <p className="mb-2 text-sm font-bold text-brand-600">הסיפור שלנו</p>
+            <p className="mb-2 text-sm font-bold text-navy-700">הסיפור שלנו</p>
             <h2 className="text-3xl font-black text-navy-900">מי מאחורי שיפוצים לי?</h2>
             <p className="mt-5 leading-relaxed text-ink-700">
               את הפלטפורמה הקים <strong>{site.founder}</strong> - קבלן שיפוצים עם{" "}
@@ -293,7 +293,7 @@ export default function HomePage() {
       <section className="border-t border-slate-100 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <div className="mb-10 text-center">
-            <p className="mb-2 text-sm font-bold text-brand-600">פשוט בשלושה שלבים</p>
+            <p className="mb-2 text-sm font-bold text-navy-700">פשוט בשלושה שלבים</p>
             <h2 className="text-3xl font-black text-navy-900">איך זה עובד?</h2>
           </div>
           <ol className="grid gap-10 md:grid-cols-3">
