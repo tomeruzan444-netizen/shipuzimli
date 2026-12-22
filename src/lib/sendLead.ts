@@ -9,15 +9,18 @@ export async function sendLead(subject: string, fields: Record<string, string>) 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   try {
+    // urlencoded ולא JSON: בקשת JSON גוררת preflight (OPTIONS) ש-Web3Forms דוחה ב-403,
+    // והדפדפן חוסם אותה ב-CORS. FormData (multipart) עובר, אבל משבש שמות שדות בעברית.
+    const body = new URLSearchParams({
+      access_key: site.web3formsKey,
+      subject,
+      from_name: "שיפוצים לי - טופס לידים",
+      ...fields,
+    });
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: site.web3formsKey,
-        subject,
-        from_name: "שיפוצים לי - טופס לידים",
-        ...fields,
-      }),
+      headers: { Accept: "application/json" },
+      body,
       signal: controller.signal,
     });
     const json = await res.json().catch(() => ({}));
