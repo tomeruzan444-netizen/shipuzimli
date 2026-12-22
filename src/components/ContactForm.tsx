@@ -2,24 +2,38 @@
 
 import { useState } from "react";
 import { site } from "@/config/site";
+import { sendLead, leadMailto } from "@/lib/sendLead";
 
+type Status = "idle" | "sending" | "sent" | "error";
+const SUBJECT = "ליד חדש מעמוד צור קשר - שיפוצים לי";
+
+/** טופס עמוד צור קשר. שולח דרך Web3Forms, ובכישלון מציע mailto עם הפרטים. */
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [fields, setFields] = useState<Record<string, string> | null>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const body = [
-      `שם: ${data.get("name")}`,
-      `טלפון: ${data.get("phone")}`,
-      `עיר: ${data.get("city")}`,
-      `סוג העבודה: ${data.get("service")}`,
-      `פרטים: ${data.get("details")}`,
-    ].join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      "בקשה להצעת מחיר - שיפוצים לי"
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("_honey")) return; // בוט מילא את שדה המלכודת
+    const f = {
+      שם: String(data.get("name") ?? ""),
+      טלפון: String(data.get("phone") ?? ""),
+      עיר: String(data.get("city") ?? ""),
+      "סוג העבודה": String(data.get("service") ?? ""),
+      פרטים: String(data.get("details") ?? ""),
+      "עמוד מקור": window.location.href,
+    };
+    setFields(f);
+    setStatus("sending");
+    try {
+      await sendLead(SUBJECT, f);
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   }
 
   const inputCls =
@@ -63,15 +77,38 @@ export default function ContactForm() {
           <textarea name="details" rows={3} className={inputCls} />
         </label>
       </div>
+      <input
+        type="text"
+        name="_honey"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <button
         type="submit"
-        className="mt-4 w-full rounded-lg bg-brand-600 py-3 font-bold text-white hover:bg-brand-700"
+        disabled={status === "sending"}
+        className="mt-4 w-full rounded-lg bg-brand-600 py-3 font-bold text-white hover:bg-brand-700 disabled:opacity-60"
       >
-        שליחה
+        {status === "sending" ? "שולח..." : "שליחה"}
       </button>
-      {sent && (
+      {status === "sent" && (
         <p role="status" className="mt-3 text-sm font-medium text-navy-700">
-          תודה! נפתחה טיוטת מייל עם הפרטים - שלחו אותה ונחזור אליכם בהקדם.
+          הפרטים התקבלו, תודה. נחזור אליכם בטלפון בהקדם.
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert" className="mt-3 text-sm font-medium text-red-700">
+          השליחה לא הצליחה.{" "}
+          {fields && (
+            <a href={leadMailto(SUBJECT, fields)} className="font-bold underline">
+              שלחו את הפרטים במייל
+            </a>
+          )}{" "}
+          או התקשרו אלינו:{" "}
+          <a href={`tel:${site.phoneIntl}`} className="font-bold underline" dir="ltr">
+            {site.phone}
+          </a>
         </p>
       )}
       <p className="mt-3 text-xs text-ink-500">

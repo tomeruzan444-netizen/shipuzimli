@@ -21,8 +21,10 @@ export const site = {
   phone: "052-4022711",
   phoneIntl: "+972524022711",
   email: "shiputzli@gmail.com",
-  // לכאן מגיעים הלידים מהטופס שמתחת ל-H1 (LeadForm, דרך FormSubmit)
+  // כתובת הלידים. משמשת לגיבוי mailto; היעד בפועל של השליחה נקבע בחשבון Web3Forms של המפתח למטה
   leadEmail: "ben3n4456@gmail.com",
+  // מפתח Web3Forms (ציבורי בהגדרה, בטוח בקוד). שני הטפסים (LeadForm ו-ContactForm) שולחים דרכו
+  web3formsKey: "8020ca71-22fc-427b-939d-7c571ea1c4fb",
   founder: "שלומי השיפוצניק",
   founderYears: 20,
   facebook: "https://www.facebook.com/shiputzimli/",

@@ -2,46 +2,24 @@
 
 import { useState } from "react";
 import { site } from "@/config/site";
+import { sendLead, leadMailto } from "@/lib/sendLead";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Lead = { name: string; phone: string; city: string; message: string; page: string; url: string };
 
 /**
  * טופס לידים קצר שמוצג מתחת ל-H1 בעמודי השירות.
- * שליחה ל-site.leadEmail דרך FormSubmit.
- * ב-FormSubmit, בפעם הראשונה נשלח לכתובת היעד מייל אקטיבציה, וצריך ללחוץ עליו פעם אחת.
+ * שליחה דרך Web3Forms (src/lib/sendLead.ts).
  * אם השליחה נכשלת, הגולש מקבל קישור לשליחה במייל (mailto) עם הפרטים, וגם את מספר הטלפון.
  */
-async function sendFormSubmit(lead: Lead) {
-  const res = await fetch(`https://formsubmit.co/ajax/${site.leadEmail}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      שם: lead.name,
-      טלפון: lead.phone,
-      עיר: lead.city,
-      "איך אפשר לעזור": lead.message,
-      "עמוד מקור": `${lead.page} - ${lead.url}`,
-      _subject: `ליד חדש מהאתר: ${lead.page}`,
-      _template: "table",
-      _captcha: "false",
-    }),
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.success === false || json.success === "false") throw new Error("formsubmit failed");
-}
-
-function mailtoHref(lead: Lead) {
-  const body = [
-    `שם: ${lead.name}`,
-    `טלפון: ${lead.phone}`,
-    `עיר: ${lead.city}`,
-    `איך אפשר לעזור: ${lead.message}`,
-    `עמוד: ${lead.url}`,
-  ].join("\n");
-  return `mailto:${site.leadEmail}?subject=${encodeURIComponent(
-    `פנייה מהאתר: ${lead.page}`
-  )}&body=${encodeURIComponent(body)}`;
+function leadFields(lead: Lead): Record<string, string> {
+  return {
+    שם: lead.name,
+    טלפון: lead.phone,
+    עיר: lead.city,
+    "איך אפשר לעזור": lead.message,
+    "עמוד מקור": `${lead.page} - ${lead.url}`,
+  };
 }
 
 export default function LeadForm({ pageTitle }: { pageTitle: string }) {
@@ -65,7 +43,7 @@ export default function LeadForm({ pageTitle }: { pageTitle: string }) {
     setLastLead(lead);
     setStatus("sending");
     try {
-      await sendFormSubmit(lead);
+      await sendLead(`ליד חדש מהאתר: ${lead.page}`, leadFields(lead));
       setStatus("sent");
       form.reset();
     } catch {
@@ -145,7 +123,7 @@ export default function LeadForm({ pageTitle }: { pageTitle: string }) {
         <p role="alert" className="mt-3 text-sm font-medium text-red-700">
           השליחה לא הצליחה.{" "}
           {lastLead && (
-            <a href={mailtoHref(lastLead)} className="font-bold underline">
+            <a href={leadMailto(`פנייה מהאתר: ${lastLead.page}`, leadFields(lastLead))} className="font-bold underline">
               שלחו את הפרטים במייל
             </a>
           )}{" "}
