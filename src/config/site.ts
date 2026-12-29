@@ -386,7 +386,7 @@ export const serviceRegions: { title: string; regionSlugs: string[]; cities: str
   {
     title: "הצפון",
     regionSlugs: ["renovation-contractor-north"],
-    cities: ["haifa", "kiryat-motzkin", "akko", "nahariya", "tiberias", "safed", "karmiel"],
+    cities: ["haifa", "kiryat-motzkin", "akko", "nahariya", "tiberias", "safed", "karmiel", "afula"],
   },
   {
     title: "הדרום",
