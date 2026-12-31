@@ -391,7 +391,7 @@ export const serviceRegions: { title: string; regionSlugs: string[]; cities: str
   {
     title: "הדרום",
     regionSlugs: ["renovation-contractor-south"],
-    cities: ["ashdod", "ashkelon", "beer-sheva", "eilat"],
+    cities: ["ashdod", "ashkelon", "beer-sheva", "eilat", "arad"],
   },
 ];
 
